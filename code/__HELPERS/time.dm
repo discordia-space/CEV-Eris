@@ -100,8 +100,11 @@ var/global/rollovercheck_last_timeofday = 0
 
 /proc/update_midnight_rollover()
 	if (world.timeofday < rollovercheck_last_timeofday) //TIME IS GOING BACKWARDS!
+		rollovercheck_last_timeofday = world.timeofday
 		return midnight_rollovers++
-	return midnight_rollovers
+	else
+		rollovercheck_last_timeofday = world.timeofday
+		return midnight_rollovers
 
 /proc/ticks_to_text(var/ticks)
 	if(ticks%1 != 0)
